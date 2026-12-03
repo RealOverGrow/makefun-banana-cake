@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Pound, One Perfect Banana Cake</title>
+<style>
+  :root { --crust:#5b3a1e; --crumb:#fff8ec; --banana:#f6c945; --butter:#e8a33d; --ink:#2e2118; --soft:#8a6d4b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia, 'Times New Roman', serif; background:var(--crumb); color:var(--ink); }
+  header { background:linear-gradient(160deg, var(--crust), #7a4d24); color:#fff; padding:2.2rem 1.2rem 1.6rem; text-align:center; }
+  header .kicker { font-family:system-ui, sans-serif; letter-spacing:.22em; text-transform:uppercase; font-size:.72rem; opacity:.85; }
+  header h1 { margin:.5rem 0 .4rem; font-size:clamp(1.7rem, 5vw, 2.6rem); line-height:1.15; }
+  header p { margin:0 auto; max-width:34rem; font-style:italic; opacity:.92; }
+  .rule { height:6px; background:repeating-linear-gradient(90deg, var(--banana) 0 26px, var(--butter) 26px 52px); }
+  main { max-width:44rem; margin:0 auto; padding:1.4rem 1.1rem 3rem; }
+  .meta { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin:1.1rem 0 1.6rem; }
+  .meta span { font-family:system-ui, sans-serif; font-size:.85rem; background:#fff; border:1px solid #e5d3ae; border-radius:999px; padding:.35rem .8rem; }
+  .toggle { text-align:center; margin-bottom:1.4rem; }
+  .toggle button { font-family:system-ui, sans-serif; font-size:.9rem; padding:.5rem 1rem; border:1px solid var(--crust); background:#fff; color:var(--crust); cursor:pointer; border-radius:8px 0 0 8px; }
+  .toggle button + button { border-radius:0 8px 8px 0; border-left:none; }
+  .toggle button.on { background:var(--crust); color:#fff; }
+  section { background:#fff; border:1px solid #ecd9ae; border-radius:14px; padding:1.1rem 1.2rem; margin-bottom:1.1rem; box-shadow:0 2px 10px rgba(91,58,30,.06); }
+  h2 { margin:.1rem 0 .7rem; font-size:1.25rem; color:var(--crust); }
+  h2 .n { display:inline-block; background:var(--banana); border-radius:50%; width:1.6rem; height:1.6rem; line-height:1.6rem; text-align:center; font-size:1rem; margin-right:.4rem; }
+  ul.ing { list-style:none; padding:0; margin:0; }
+  ul.ing li { display:flex; justify-content:space-between; gap:1rem; padding:.55rem 0; border-bottom:1px dashed #e8d5ae; font-size:1.05rem; }
+  ul.ing li:last-child { border-bottom:none; }
+  ul.ing b { white-space:nowrap; }
+  .note { font-size:.92rem; color:var(--soft); font-style:italic; margin-top:.6rem; }
+  ol.steps { padding-left:1.3rem; margin:0; }
+  ol.steps li { padding:.5rem 0 .5rem .2rem; line-height:1.5; cursor:pointer; }
+  ol.steps li.done { text-decoration:line-through; opacity:.55; }
+  ol.steps b { color:var(--crust); }
+  .vars { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+  .var { background:#fdf3d7; border-radius:10px; padding:.8rem .9rem; }
+  .var h3 { margin:0 0 .3rem; font-size:1.02rem; color:var(--crust); }
+  .var p { margin:0; font-size:.95rem; line-height:1.45; }
+  .tips li { margin:.45rem 0; line-height:1.5; }
+  footer { text-align:center; color:var(--soft); font-size:.85rem; padding:0 1rem 2rem; font-family:system-ui, sans-serif; }
+  @media (max-width:560px) { .vars { grid-template-columns:1fr; } section { padding:1rem; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">One Pound &middot; One Cake</div>
+  <h1>One Perfect Banana Cake</h1>
+  <p>Five ingredients, one pound each, zero fuss. Weigh, beat, fold, bake &mdash; and the ripest bananas you own finally earn their keep.</p>
+</header>
+<div class="rule"></div>
+<main>
+  <div class="meta">
+    <span>🕐 15 min prep</span><span>🔥 60&ndash;70 min bake</span><span>🍰 23 cm round tin</span><span>👥 Serves 10&ndash;12</span>
+  </div>
+  <div class="toggle">
+    <button id="btnLb" class="on" type="button">pounds (lb)</button><button id="btnG" type="button">grams (g)</button>
+  </div>
+  <section>
+    <h2><span class="n">1</span>Ingredients &mdash; 1 lb of each</h2>
+    <ul class="ing">
+      <li><span>Plain flour</span><b data-lb="1 lb" data-g="454 g">1 lb</b></li>
+      <li><span>Unsalted butter, softened</span><b data-lb="1 lb" data-g="454 g">1 lb</b></li>
+      <li><span>Caster sugar</span><b data-lb="1 lb" data-g="454 g">1 lb</b></li>
+      <li><span>Eggs, weighed in shell</span><b data-lb="1 lb" data-g="454 g">1 lb</b></li>
+      <li><span>Very ripe bananas, mashed</span><b data-lb="1 lb" data-g="454 g">1 lb</b></li>
+    </ul>
+  <section>
+    <h2><span class="n">2</span>Method &mdash; tap a step when done</h2>
+    <ol class="steps" id="steps">
+      <li><b>Heat the oven</b> to 180&deg;C (160&deg;C fan / 350&deg;F). Grease and line a 23&nbsp;cm round tin.</li>
+      <li><b>Beat butter and sugar</b> together for 4 minutes until pale and fluffy.</li>
+      <li><b>Add the eggs</b> one at a time, beating well, then stir in the mashed bananas.</li>
+      <li><b>Fold in the flour</b> gently with a spatula until just combined &mdash; no over-mixing.</li>
+      <li><b>Bake 60&ndash;70 minutes</b> until golden and a skewer comes out clean.</li>
+      <li><b>Cool 15 minutes</b> in the tin, then turn out onto a rack to cool fully.</li>
+    </ol>
+  </section>
+  <section>
+    <h2><span class="n">3</span>Two variations</h2>
+    <div class="vars">
+      <div class="var"><h3>🍫 Chocolate swirl</h3><p>Swap 60&nbsp;g of the flour for cocoa powder and fold in 100&nbsp;g dark chocolate chips before baking.</p></div>
+      <div class="var"><h3>🌰 Walnut &amp; spice</h3><p>Add 100&nbsp;g chopped walnuts and 1&nbsp;tsp cinnamon with the flour for a warm, crunchy crumb.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2><span class="n">4</span>Three fail-proof tips</h2>
+    <ol class="tips">
+      <li><b>Weigh the eggs.</b> Eggs vary in size &mdash; the 1&nbsp;lb rule only works if all five ingredients truly weigh the same.</li>
+      <li><b>Bananas must be black-spotted.</b> Under-ripe bananas make a dry, bland cake; speckled skins mean sweet, moist crumb.</li>
+      <li><b>Don&rsquo;t open the oven before 50 minutes.</b> An early peek sinks the middle &mdash; trust the timer, then test with a skewer.</li>
+    </ol>
+  </section>
+</main>
+<footer>One Pound, One Perfect Banana Cake &middot; made for the make.fun bounty &middot; recipe text under 1,000 characters &middot; works offline</footer>
+<script>
+  // Pounds / grams toggle for the ingredient amounts.
+  var btnLb = document.getElementById('btnLb');
+  var btnG = document.getElementById('btnG');
+  function setUnit(g) {
+    document.querySelectorAll('ul.ing b').forEach(function (el) {
+      el.textContent = g ? el.dataset.g : el.dataset.lb;
+    });
+    btnLb.classList.toggle('on', !g);
+    btnG.classList.toggle('on', g);
+  }
+  btnLb.addEventListener('click', function () { setUnit(false); });
+  btnG.addEventListener('click', function () { setUnit(true); });
+  // Deep link: ?unit=g opens the page in grams (used for the grams screenshot).
+  if (new URLSearchParams(location.search).get('unit') === 'g') setUnit(true);
+  // Tap a method step to check it off.
+  document.getElementById('steps').addEventListener('click', function (e) {
+    var li = e.target.closest('li');
+    if (li) li.classList.toggle('done');
+  });
+</script>
+</body>
+</html>
+
